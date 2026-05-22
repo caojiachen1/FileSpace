@@ -105,7 +105,7 @@ namespace FileSpace.Services
                                 item.Icon = SymbolRegular.Folder24;
                                 item.IconColor = "#FFE6A23C";
                                 item.Type = "文件夹";
-                                try { item.Thumbnail = IconCacheService.Instance.GetFolderIcon(); } catch { }
+                                // 不在此处加载缩略图，由 LoadThumbnailsAsync 异步加载
                             }
                             else
                             {
@@ -114,7 +114,7 @@ namespace FileSpace.Services
                                 item.Icon = GetFileIcon(extension);
                                 item.IconColor = GetFileIconColor(extension);
                                 item.Type = GetFileType(extension);
-                                try { item.Thumbnail = IconCacheService.Instance.GetIcon(fullPath, false); } catch { }
+                                // 不在此处加载缩略图，由 LoadThumbnailsAsync 异步加载
                             }
 
                             // 使用 WriteAsync 以支持背压
@@ -284,7 +284,7 @@ namespace FileSpace.Services
                     item.Icon = SymbolRegular.Folder24;
                     item.IconColor = "#FFE6A23C";
                     item.Type = "文件夹";
-                    try { item.Thumbnail = IconCacheService.Instance.GetFolderIcon(); } catch { }
+                    // 不在此处加载缩略图，由 LoadThumbnailsAsync 异步加载
                 }
                 else
                 {
@@ -293,7 +293,7 @@ namespace FileSpace.Services
                     item.Icon = GetFileIcon(extension);
                     item.IconColor = GetFileIconColor(extension);
                     item.Type = GetFileType(extension);
-                    try { item.Thumbnail = IconCacheService.Instance.GetIcon(fullPath, false); } catch { }
+                    // 不在此处加载缩略图，由 LoadThumbnailsAsync 异步加载
                 }
 
                 return item;
